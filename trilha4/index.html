@@ -2,38 +2,37 @@
 
 <html class="dark" lang="pt-BR">
 <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="antigravity" name="ARCKHÉ-course"/>
-<title>Trilha 4 êÂ· Profissionalizar | AntiGravity</title>
+<meta content="antigravity" name="inema-course"/>
+<title>Trilha 4 · Profissionalizar | AntiGravity</title>
 <!-- ANTI-FOUC: bloqueante, ANTES do Tailwind e de qualquer <style>/<link> -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('ARCKHÉ.prefs');
+        var raw = localStorage.getItem('inema.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; }
         } else {
           var legacy = localStorage.getItem('theme');
           if (legacy === 'light') p.theme = 'claro';
-          else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark';
+          else if (legacy === 'dark') p.theme = 'inema-dark';
         }
       } catch (e) { p = clone(DEF); }
       var THEMES = {
-        'ARCKHÉ-dark': { dark: true,  attr: null,        cs: 'dark'  },
+        'inema-dark': { dark: true,  attr: null,        cs: 'dark'  },
         'claro':      { dark: false, attr: null,        cs: 'light' },
         'sepia':      { dark: false, attr: 'sepia',     cs: 'light' },
         'foco':       { dark: null,  attr: 'foco',      cs: null    },
         'contraste':  { dark: true,  attr: 'contraste', cs: 'dark'  }
       };
-      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
+      var t = THEMES[p.theme] || THEMES['inema-dark'];
       if (t.dark === true) html.classList.add('dark');
       else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
@@ -41,7 +40,7 @@
       html.setAttribute('data-font', p.font || 'inter');
       html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString());
+      s.setProperty('--inema-font-scale', (scale / 100).toString());
       s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch');
       s.setProperty('--lh-body', (+p.leading || 1.7).toString());
@@ -62,7 +61,7 @@
     tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: {
-        primary: '#6C67BD',
+        primary: '#FACC15',
         dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
       } } }
     }
@@ -74,9 +73,9 @@
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     [id] { scroll-margin-top: 4.5rem; }
-    .skip { position:absolute; left:-999px; top:0; background:#6C67BD; color:#111827; padding:.5rem 1rem; border-radius:.5rem; z-index:100; }
+    .skip { position:absolute; left:-999px; top:0; background:#FACC15; color:#111827; padding:.5rem 1rem; border-radius:.5rem; z-index:100; }
     .skip:focus { left:1rem; top:.5rem; }
-    :focus-visible { outline: 3px solid #697B93; outline-offset: 2px; }
+    :focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 
     /* Light mode - base */
     html:not(.dark) body { background-color: #f8fafc; }
@@ -116,14 +115,14 @@
     html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
     html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
     html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .text-amber-400 { color: #6C67BD; }
+    html:not(.dark) .text-amber-400 { color: #92400e; }
     html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217,119,6,0.12); }
     html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217,119,6,0.08); }
     html:not(.dark) .border-amber-500\/30 { border-color: rgba(217,119,6,0.25); }
     html:not(.dark) .hover\:bg-amber-500\/30:hover { background-color: rgba(217,119,6,0.18); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
     html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .group:hover .group-hover\:text-amber-400 { color: #6C67BD; }
+    html:not(.dark) .group:hover .group-hover\:text-amber-400 { color: #92400e; }
     html:not(.dark) .text-teal-400 { color: #0d9488; }
     html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13,148,136,0.12); }
     html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13,148,136,0.08); }
@@ -135,14 +134,14 @@
 
     /* Light mode - remove gradientes + cores especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-primary { color: #a16207; }
     html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
     html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
     html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
 
     /* Dark mode - bordas suavizadas */
@@ -151,37 +150,9 @@
 
     /* SVG diagramas: suavizar no claro */
     html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
+  </style>
 <link href="../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
+<script data-inema-manifest="" type="application/json">
   {
     "course": "antigravity",
     "tracks": [
@@ -194,7 +165,7 @@
         { "id": "2-1", "title": "Seu primeiro app", "topics": 8 },
         { "id": "2-2", "title": "Publicar e manter", "topics": 8 }
       ]},
-      { "n": "3", "title": "Escalar a ProduêÂ§êÂ£o", "modules": [
+      { "n": "3", "title": "Escalar a Produção", "modules": [
         { "id": "3-1", "title": "Sistema de clonagem", "topics": 7 },
         { "id": "3-2", "title": "GoHighLevel/WordPress", "topics": 6 }
       ]},
@@ -209,21 +180,20 @@
     ]
   }
   </script>
-<link href="https://linnoff88-dev.github.io/arckhe-antigravity/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-antigravity/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-antigravity/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha4/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha4/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="skip" href="#conteudo">Pular para o conteêÂºdo</a>
+<link href="https://inematds.github.io/antigravity/trilha4/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/antigravity/en/trilha4/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/antigravity/es/trilha4/" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../en/trilha4/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../es/trilha4/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAVIGATION -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex justify-between items-center h-14">
 <div class="flex items-center space-x-4">
 <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">ê°Å¸âºÂ°ê¯Â¸Â</span>
+<span class="text-2xl">🛰️</span>
 <span class="font-bold text-lg hidden sm:inline">AntiGravity</span>
 </a>
 <span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-antigravity" target="_blank">ARCKHÉ AI.CLUB</a>
 </div>
 <div class="flex items-center space-x-1 sm:space-x-2">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
@@ -232,34 +202,34 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10" href="index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Profissional</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Maestria</span></a>
 <div class="relative">
-<button aria-expanded="false" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" data-ARCKHÉ-appearance-toggle="[data-ARCKHÉ-appearance]" title="AparêÂªncia e leitura" type="button"><span aria-hidden="true">ê¢ââ</span></button>
-<div class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" style="right:0">
-<div><p class="text-xs text-neutral-400 mb-1">Tema</p><div class="ARCKHÉ-segment flex flex-wrap gap-1">
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-theme="ARCKHÉ-dark">Escuro</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-theme="claro">Claro</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-theme="sepia">SêÂ©pia</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-theme="foco">Foco</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-theme="contraste">Alto contraste</button>
+<button aria-expanded="false" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" data-inema-appearance-toggle="[data-inema-appearance]" title="Aparência e leitura" type="button"><span aria-hidden="true">◑</span></button>
+<div class="inema-appearance-pop" data-inema-appearance="" style="right:0">
+<div><p class="text-xs text-neutral-400 mb-1">Tema</p><div class="inema-segment flex flex-wrap gap-1">
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-theme="inema-dark">Escuro</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-theme="claro">Claro</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-theme="sepia">Sépia</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-theme="foco">Foco</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-theme="contraste">Alto contraste</button>
 </div></div>
-<div><p class="text-xs text-neutral-400 mb-1">Fonte</p><div class="ARCKHÉ-segment flex gap-1">
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-font="inter">Inter</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-font="system">Sistema</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-font="leitura">Leitura</button>
+<div><p class="text-xs text-neutral-400 mb-1">Fonte</p><div class="inema-segment flex gap-1">
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-font="inter">Inter</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-font="system">Sistema</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-font="leitura">Leitura</button>
 </div></div>
-<div><p class="text-xs text-neutral-400 mb-1">Tamanho</p><div class="ARCKHÉ-segment flex gap-1">
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-fontscale="100">A</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-fontscale="112">A+</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-fontscale="125">A++</button>
+<div><p class="text-xs text-neutral-400 mb-1">Tamanho</p><div class="inema-segment flex gap-1">
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-fontscale="100">A</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-fontscale="112">A+</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-fontscale="125">A++</button>
 </div></div>
-<div><p class="text-xs text-neutral-400 mb-1">Entrelinha</p><div class="ARCKHÉ-segment flex gap-1">
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-leading="1.45">Compacto</button>
-<button class="px-2 py-1 text-xs rounded bg-dark-700" data-ARCKHÉ-set-leading="1.7">ConfortêÂ¡vel</button>
+<div><p class="text-xs text-neutral-400 mb-1">Entrelinha</p><div class="inema-segment flex gap-1">
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-leading="1.45">Compacto</button>
+<button class="px-2 py-1 text-xs rounded bg-dark-700" data-inema-set-leading="1.7">Confortável</button>
 </div></div>
 </div>
 </div>
-<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-sm text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" title="Minha jornada" type="button">
-<span aria-hidden="true">ê¢âÂ·</span><span class="hidden sm:inline">Jornada</span>
-<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-sm text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" title="Minha jornada" type="button">
+<span aria-hidden="true">◷</span><span class="hidden sm:inline">Jornada</span>
+<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
 </button>
 <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle" title="Alternar claro/escuro">
 <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -273,47 +243,47 @@
 <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">TRILHA 4</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">ê°Å¸âÂ¼ Profissionalizar</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Saber construir êÂ© metade do caminho. Agora vocêÂª organiza seu fluxo de trabalho para entregar com mêÂ©todo, decide como aplicar o que faz a problemas reais (seu trabalho, um projeto, um cliente) e adota um checklist de qualidade e seguranêÂ§a antes de qualquer entrega.</p>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">💼 Profissionalizar</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">Saber construir é metade do caminho. Agora você organiza seu fluxo de trabalho para entregar com método, decide como aplicar o que faz a problemas reais (seu trabalho, um projeto, um cliente) e adota um checklist de qualidade e segurança antes de qualquer entrega.</p>
 <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">2</div><div class="text-xs text-neutral-400">MêÂ³dulos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">13</div><div class="text-xs text-neutral-400">TêÂ³picos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">~2h</div><div class="text-xs text-neutral-400">DuraêÂ§êÂ£o</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">IntermediêÂ¡rio</div><div class="text-xs text-neutral-400">NêÂ­vel</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">2</div><div class="text-xs text-neutral-400">Módulos</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">13</div><div class="text-xs text-neutral-400">Tópicos</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">~2h</div><div class="text-xs text-neutral-400">Duração</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Intermediário</div><div class="text-xs text-neutral-400">Nível</div></div>
 </div>
 </div>
 </header>
 <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12" id="conteudo">
 <!-- HERO SVG -->
 <div class="rounded-2xl border border-amber-500/30 bg-dark-900/40 p-3 sm:p-5 mb-12 overflow-hidden">
-<svg aria-label="O fluxo profissional: focar em um problema com uma tecnologia, ampliar o que jêÂ¡ funciona, rodar o checklist de qualidade e seguranêÂ§a, e sêÂ³ entêÂ£o entregar com monitoramento" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
+<svg aria-label="O fluxo profissional: focar em um problema com uma tecnologia, ampliar o que já funciona, rodar o checklist de qualidade e segurança, e só então entregar com monitoramento" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
 <defs>
-<lineargradient id="t4-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#AA85B1"></stop><stop offset="1" stop-color="#6C67BD"></stop></lineargradient>
+<lineargradient id="t4-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbbf24"></stop><stop offset="1" stop-color="#f59e0b"></stop></lineargradient>
 <filter height="180%" id="t4-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="t4-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#6C67BD" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="t4-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#AA85B1"></path></marker>
+<pattern height="32" id="t4-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#f59e0b" opacity="0.12" r="1.3"></circle></pattern>
+<marker id="t4-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#fbbf24"></path></marker>
 </defs>
 <rect fill="url(#t4-grid)" height="300" width="1000" x="0" y="0"></rect>
 <g font-family="Inter,sans-serif">
-<rect fill="#1f1604" height="60" rx="12" stroke="#AA85B1" stroke-width="2" width="180" x="40" y="120"></rect>
-<text fill="#AA85B1" font-size="15" font-weight="600" text-anchor="middle" x="130" y="146">1 problema</text>
-<text fill="#AA85B1" font-size="12" text-anchor="middle" x="130" y="166">1 tecnologia</text>
-<rect fill="#1f1604" height="60" rx="12" stroke="#AA85B1" stroke-width="2" width="180" x="280" y="120"></rect>
-<text fill="#AA85B1" font-size="15" font-weight="600" text-anchor="middle" x="370" y="146">Amplie o que</text>
-<text fill="#AA85B1" font-size="12" text-anchor="middle" x="370" y="166">jêÂ¡ funciona (80/20)</text>
+<rect fill="#1f1604" height="60" rx="12" stroke="#fbbf24" stroke-width="2" width="180" x="40" y="120"></rect>
+<text fill="#fbbf24" font-size="15" font-weight="600" text-anchor="middle" x="130" y="146">1 problema</text>
+<text fill="#fde68a" font-size="12" text-anchor="middle" x="130" y="166">1 tecnologia</text>
+<rect fill="#1f1604" height="60" rx="12" stroke="#fbbf24" stroke-width="2" width="180" x="280" y="120"></rect>
+<text fill="#fbbf24" font-size="15" font-weight="600" text-anchor="middle" x="370" y="146">Amplie o que</text>
+<text fill="#fde68a" font-size="12" text-anchor="middle" x="370" y="166">já funciona (80/20)</text>
 <g filter="url(#t4-glow)"><rect fill="#1f1604" height="68" rx="14" stroke="url(#t4-grad)" stroke-width="2.5" width="180" x="520" y="116"></rect></g>
-<text fill="#AA85B1" font-size="15" font-weight="600" text-anchor="middle" x="610" y="144">Pre-Flight</text>
-<text fill="#AA85B1" font-size="12" text-anchor="middle" x="610" y="165">QA + seguranêÂ§a</text>
-<rect fill="#1f1604" height="60" rx="12" stroke="#AA85B1" stroke-width="2" width="200" x="760" y="120"></rect>
-<text fill="#AA85B1" font-size="15" font-weight="600" text-anchor="middle" x="860" y="146">Entregar +</text>
-<text fill="#AA85B1" font-size="12" text-anchor="middle" x="860" y="166">monitorar</text>
-<g fill="none" opacity="0.6" stroke="#AA85B1" stroke-width="2">
+<text fill="#fbbf24" font-size="15" font-weight="600" text-anchor="middle" x="610" y="144">Pre-Flight</text>
+<text fill="#fde68a" font-size="12" text-anchor="middle" x="610" y="165">QA + segurança</text>
+<rect fill="#1f1604" height="60" rx="12" stroke="#fbbf24" stroke-width="2" width="200" x="760" y="120"></rect>
+<text fill="#fbbf24" font-size="15" font-weight="600" text-anchor="middle" x="860" y="146">Entregar +</text>
+<text fill="#fde68a" font-size="12" text-anchor="middle" x="860" y="166">monitorar</text>
+<g fill="none" opacity="0.6" stroke="#fbbf24" stroke-width="2">
 <path d="M220,150 L280,150" marker-end="url(#t4-ah)"></path>
 <path d="M460,150 L520,150" marker-end="url(#t4-ah)"></path>
 <path d="M700,150 L760,150" marker-end="url(#t4-ah)"></path>
 </g>
-<text fill="#AA85B1" font-size="14" font-weight="600" text-anchor="middle" x="500" y="70">Do foco êÂ  entrega profissional</text>
-<text fill="#9ca3af" font-size="12" text-anchor="middle" x="500" y="92">mêÂ©todo êÂ· qualidade êÂ· confianêÂ§a</text>
+<text fill="#fbbf24" font-size="14" font-weight="600" text-anchor="middle" x="500" y="70">Do foco à entrega profissional</text>
+<text fill="#9ca3af" font-size="12" text-anchor="middle" x="500" y="92">método · qualidade · confiança</text>
 </g>
 </svg>
 </div>
@@ -323,89 +293,89 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-amber-500/30 p-5 transition-all" href="#modulo-4-1">
 <div class="flex items-center justify-between mb-2"><span class="text-amber-400 font-bold text-sm">4.1</span><span class="text-xs text-neutral-500">~55 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-amber-400 transition-colors">ê°Å¸Å½Â¯ Fluxo de trabalho profissional</h3>
+<h3 class="font-semibold mb-1 group-hover:text-amber-400 transition-colors">🎯 Fluxo de trabalho profissional</h3>
 <p class="text-xs text-neutral-400">Foco, 80/20 e aplicar a um problema real</p>
 </a>
 <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-amber-500/30 p-5 transition-all" href="#modulo-4-2">
 <div class="flex items-center justify-between mb-2"><span class="text-amber-400 font-bold text-sm">4.2</span><span class="text-xs text-neutral-500">~65 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-amber-400 transition-colors">ê°Å¸âÂ¦ Entregar e aplicar profissionalmente</h3>
+<h3 class="font-semibold mb-1 group-hover:text-amber-400 transition-colors">📦 Entregar e aplicar profissionalmente</h3>
 <p class="text-xs text-neutral-400">Modelos de posse, Pre-Flight Checklist e entrega</p>
 </a>
 </div>
 </section>
-<h2 class="text-2xl font-bold mb-6">ConteêÂºdo detalhado</h2>
-<!-- MêâDULO 4.1 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-ARCKHÉ-module="4-1" data-ARCKHÉ-track="4" id="modulo-4-1">
+<h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
+<!-- MÓDULO 4.1 -->
+<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-inema-module="4-1" data-inema-track="4" id="modulo-4-1">
 <div class="p-6 border-b border-dark-600">
 <div class="flex items-center justify-between mb-2"><span class="text-amber-400 font-bold">4.1</span><span class="text-xs text-neutral-500">~55 min</span></div>
-<h3 class="text-2xl font-bold mb-2">ê°Å¸Å½Â¯ Fluxo de trabalho profissional</h3>
-<p class="text-neutral-400 text-sm">Os princêÂ­pios que evitam o overwhelm: um problema por vez, dobrar no que funciona, e aprender sempre para aplicar a algo real.</p>
+<h3 class="text-2xl font-bold mb-2">🎯 Fluxo de trabalho profissional</h3>
+<p class="text-neutral-400 text-sm">Os princípios que evitam o overwhelm: um problema por vez, dobrar no que funciona, e aprender sempre para aplicar a algo real.</p>
 </div>
 <div class="divide-y divide-dark-600">
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">ê°Å¸Å½Â¯</span><div><span class="font-medium">Um problema, uma tecnologia</span><span class="text-neutral-500 text-sm ml-2">- foco total</span></div>
+<span class="text-lg">🎯</span><div><span class="font-medium">Um problema, uma tecnologia</span><span class="text-neutral-500 text-sm ml-2">- foco total</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Resolva um problema por vez, do inêÂ­cio ao fim, com uma êÂºnica tecnologia ê¢â¬â em vez de abrir dez frentes ao mesmo tempo.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">êâ° o antêÂ­doto direto contra o overwhelm que paralisa o iniciante.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Foco êÂ· escopo êÂºnico êÂ· do inêÂ­cio ao fim.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Resolva um problema por vez, do início ao fim, com uma única tecnologia — em vez de abrir dez frentes ao mesmo tempo.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o antídoto direto contra o overwhelm que paralisa o iniciante.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Foco · escopo único · do início ao fim.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">ê°Å¸âË</span><div><span class="font-medium">FaêÂ§a mais do que funciona</span><span class="text-neutral-500 text-sm ml-2">- princêÂ­pio 80/20</span></div>
+<span class="text-lg">📈</span><div><span class="font-medium">Faça mais do que funciona</span><span class="text-neutral-500 text-sm ml-2">- princípio 80/20</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Ache o que jêÂ¡ gera resultado (os 20% que produzem 80%) e amplie isso, em vez de recomeêÂ§ar do zero toda hora.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A rota mais rêÂ¡pida pra crescer êÂ© dobrar no que funciona.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pareto êÂ· alavancagem êÂ· amplificar.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Ache o que já gera resultado (os 20% que produzem 80%) e amplie isso, em vez de recomeçar do zero toda hora.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A rota mais rápida pra crescer é dobrar no que funciona.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pareto · alavancagem · amplificar.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">ê¢ÅËê¯Â¸Â</span><div><span class="font-medium">Autopilot vs. manual</span><span class="text-neutral-500 text-sm ml-2">- entenda os fundamentos</span></div>
+<span class="text-lg">✈️</span><div><span class="font-medium">Autopilot vs. manual</span><span class="text-neutral-500 text-sm ml-2">- entenda os fundamentos</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">A IA êÂ© o "piloto automêÂ¡tico". Entender os fundamentos por trêÂ¡s (os "controles manuais") te faz codar muito melhor.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Como dirigir: vocêÂª atêÂ© anda sêÂ³ no automêÂ¡tico, mas saber o manual te tira de qualquer apuro.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">AbstraêÂ§êÂ£o êÂ· fundamentos êÂ· controle.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A IA é o "piloto automático". Entender os fundamentos por trás (os "controles manuais") te faz codar muito melhor.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Como dirigir: você até anda só no automático, mas saber o manual te tira de qualquer apuro.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Abstração · fundamentos · controle.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">ê°Å¸Â§Â­</span><div><span class="font-medium">Comparar IDEs e se manter atualizado</span><span class="text-neutral-500 text-sm ml-2">- campo vivo</span></div>
+<span class="text-lg">🧭</span><div><span class="font-medium">Comparar IDEs e se manter atualizado</span><span class="text-neutral-500 text-sm ml-2">- campo vivo</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">AntiGravity, Cursor e outras IDEs com IA evoluem rêÂ¡pido. êâ° um campo vivo, que muda mêÂªs a mêÂªs.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Voltar sempre para acompanhar novas capacidades mantêÂ©m vocêÂª competitivo.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">ComparaêÂ§êÂ£o êÂ· atualizaêÂ§êÂ£o contêÂ­nua êÂ· portabilidade.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">AntiGravity, Cursor e outras IDEs com IA evoluem rápido. É um campo vivo, que muda mês a mês.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Voltar sempre para acompanhar novas capacidades mantém você competitivo.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Comparação · atualização contínua · portabilidade.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">ê°Å¸âºÂ¤ê¯Â¸Â</span><div><span class="font-medium">Escolha sua trilha de aplicaêÂ§êÂ£o</span><span class="text-neutral-500 text-sm ml-2">- aplicar a algo real</span></div>
+<span class="text-lg">🛤️</span><div><span class="font-medium">Escolha sua trilha de aplicação</span><span class="text-neutral-500 text-sm ml-2">- aplicar a algo real</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Aprenda para aplicar a um problema real, nêÂ£o no vêÂ¡cuo. Defina onde vocêÂª vai usar isto: seu trabalho, um projeto ou um cliente.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Conhecimento sem destino nêÂ£o vira habilidade ê¢â¬â aplicaêÂ§êÂ£o ancora o aprendizado.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">AplicaêÂ§êÂ£o real êÂ· destino êÂ· projeto-êÂ¢ncora.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Aprenda para aplicar a um problema real, não no vácuo. Defina onde você vai usar isto: seu trabalho, um projeto ou um cliente.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Conhecimento sem destino não vira habilidade — aplicação ancora o aprendizado.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Aplicação real · destino · projeto-âncora.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">ê¢Å¡Â ê¯Â¸Â</span><div><span class="font-medium">Erros comuns</span><span class="text-neutral-500 text-sm ml-2">- overwhelm e nêÂ£o aplicar</span></div>
+<span class="text-lg">⚠️</span><div><span class="font-medium">Erros comuns</span><span class="text-neutral-500 text-sm ml-2">- overwhelm e não aplicar</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Os dois tropeêÂ§os clêÂ¡ssicos: tentar tudo de uma vez (overwhelm) e ficar aprendendo ferramentas sem nunca aplicar.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A cura êÂ© foco e um problema real de cada vez.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Overwhelm êÂ· aprender sem aplicar êÂ· foco.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Os dois tropeços clássicos: tentar tudo de uma vez (overwhelm) e ficar aprendendo ferramentas sem nunca aplicar.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A cura é foco e um problema real de cada vez.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Overwhelm · aprender sem aplicar · foco.</p></div>
 </div></div>
 </div>
 </div>
@@ -414,89 +384,89 @@
 <a class="px-4 py-2 text-sm bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition-colors" href="modulo-4-1.html">Ver Completo</a>
 </div>
 </div>
-<!-- MêâDULO 4.2 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-ARCKHÉ-module="4-2" data-ARCKHÉ-track="4" id="modulo-4-2">
+<!-- MÓDULO 4.2 -->
+<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" data-inema-module="4-2" data-inema-track="4" id="modulo-4-2">
 <div class="p-6 border-b border-dark-600">
 <div class="flex items-center justify-between mb-2"><span class="text-amber-400 font-bold">4.2</span><span class="text-xs text-neutral-500">~65 min</span></div>
-<h3 class="text-2xl font-bold mb-2">ê°Å¸âÂ¦ Entregar e aplicar profissionalmente</h3>
-<p class="text-neutral-400 text-sm">Como o que vocêÂª constrêÂ³i vira um produto de verdade, os modelos de posse, o Pre-Flight Checklist de qualidade e seguranêÂ§a, e a entrega com monitoramento.</p>
+<h3 class="text-2xl font-bold mb-2">📦 Entregar e aplicar profissionalmente</h3>
+<p class="text-neutral-400 text-sm">Como o que você constrói vira um produto de verdade, os modelos de posse, o Pre-Flight Checklist de qualidade e segurança, e a entrega com monitoramento.</p>
 </div>
 <div class="divide-y divide-dark-600">
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">ê°Å¸âÂ</span><div><span class="font-medium">De automaêÂ§êÂ£o a software</span><span class="text-neutral-500 text-sm ml-2">- o software êÂ© o produto</span></div>
+<span class="text-lg">🔁</span><div><span class="font-medium">De automação a software</span><span class="text-neutral-500 text-sm ml-2">- o software é o produto</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Quando o que vocêÂª entrega vira um software de verdade ê¢â¬â e nêÂ£o sêÂ³ uma automaêÂ§êÂ£o avulsa ê¢â¬â muda o jogo: o software êâ° o produto.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">êâ° o salto de "tarefa resolvida" para "produto que tem valor prêÂ³prio".</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Produto êÂ· ativo êÂ· software vs. automaêÂ§êÂ£o.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Quando o que você entrega vira um software de verdade — e não só uma automação avulsa — muda o jogo: o software É o produto.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o salto de "tarefa resolvida" para "produto que tem valor próprio".</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Produto · ativo · software vs. automação.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">ê°Å¸Â¤Â</span><div><span class="font-medium">Modelos de posse</span><span class="text-neutral-500 text-sm ml-2">- 3 formas de entregar</span></div>
+<span class="text-lg">🤝</span><div><span class="font-medium">Modelos de posse</span><span class="text-neutral-500 text-sm ml-2">- 3 formas de entregar</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">(1) VocêÂª êÂ© dono e o cliente licencia; (2) cliente êÂ© dono com entrega total e README, sem suporte; (3) preferido: cliente êÂ© dono + suporte de 30ê¢â¬â90 dias.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">(1) Você é dono e o cliente licencia; (2) cliente é dono com entrega total e README, sem suporte; (3) preferido: cliente é dono + suporte de 30–90 dias.</p></div>
 <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">O modelo de posse define receita, responsabilidade e expectativa.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">LicenêÂ§a êÂ· entrega total êÂ· janela de suporte.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Licença · entrega total · janela de suporte.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">ê°Å¸Â§Â </span><div><span class="font-medium">Parceiro de transformaêÂ§êÂ£o</span><span class="text-neutral-500 text-sm ml-2">- relaêÂ§êÂ£o de longo prazo</span></div>
+<span class="text-lg">🧠</span><div><span class="font-medium">Parceiro de transformação</span><span class="text-neutral-500 text-sm ml-2">- relação de longo prazo</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Posicione-se como parceiro de longo prazo (tipo um "diretor de IA" fracionêÂ¡rio), nêÂ£o como "freelancer de bico".</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">RelaêÂ§êÂ£o e receita recorrentes valem mais que projetos avulsos.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Parceria êÂ· recorrêÂªncia êÂ· posicionamento.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Posicione-se como parceiro de longo prazo (tipo um "diretor de IA" fracionário), não como "freelancer de bico".</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Relação e receita recorrentes valem mais que projetos avulsos.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Parceria · recorrência · posicionamento.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">ê¢Åâ¦</span><div><span class="font-medium">O Pre-Flight Checklist</span><span class="text-neutral-500 text-sm ml-2">- QA &amp; stress test</span></div>
+<span class="text-lg">✅</span><div><span class="font-medium">O Pre-Flight Checklist</span><span class="text-neutral-500 text-sm ml-2">- QA &amp; stress test</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Antes de entregar, a IA assume o papel de engenheiro de QA sêÂªnior + auditor de seguranêÂ§a e percorre fases, classificando cada achado como CrêÂ­tico / Aviso / OK.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">êâ° o que separa um "deu certo na minha mêÂ¡quina" de uma entrega profissional.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">QA êÂ· stress test êÂ· CrêÂ­tico/Aviso/OK.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de entregar, a IA assume o papel de engenheiro de QA sênior + auditor de segurança e percorre fases, classificando cada achado como Crítico / Aviso / OK.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o que separa um "deu certo na minha máquina" de uma entrega profissional.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">QA · stress test · Crítico/Aviso/OK.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">ê°Å¸ââ</span><div><span class="font-medium">SeguranêÂ§a &amp; compliance</span><span class="text-neutral-500 text-sm ml-2">- segredos e privacidade</span></div>
+<span class="text-lg">🔒</span><div><span class="font-medium">Segurança &amp; compliance</span><span class="text-neutral-500 text-sm ml-2">- segredos e privacidade</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Proteja segredos (chaves de API), audite dependêÂªncias desatualizadas e considere regras de privacidade (LGPD/GDPR e afins).</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Proteja segredos (chaves de API), audite dependências desatualizadas e considere regras de privacidade (LGPD/GDPR e afins).</p></div>
 <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Um vazamento ou uma multa de compliance derruba qualquer entrega.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Segredos êÂ· dependêÂªncias êÂ· LGPD/GDPR.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Segredos · dependências · LGPD/GDPR.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">ê°Å¸Â§Âª</span><div><span class="font-medium">Context rot</span><span class="text-neutral-500 text-sm ml-2">- janela nova e limpa</span></div>
+<span class="text-lg">🧪</span><div><span class="font-medium">Context rot</span><span class="text-neutral-500 text-sm ml-2">- janela nova e limpa</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">Rode o QA numa janela nova e limpa: uma conversa cheia "apodrece" o contexto. Rode 2 vezes, idealmente com modelos diferentes.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Contexto poluêÂ­do faz a IA perder rigor e deixar passar problemas.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Context rot êÂ· janela limpa êÂ· dupla checagem.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Rode o QA numa janela nova e limpa: uma conversa cheia "apodrece" o contexto. Rode 2 vezes, idealmente com modelos diferentes.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Contexto poluído faz a IA perder rigor e deixar passar problemas.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Context rot · janela limpa · dupla checagem.</p></div>
 </div></div>
 </div>
 <div class="topic-item">
 <button aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span>
-<span class="text-lg">ê°Å¸âÂ¡</span><div><span class="font-medium">Monitoramento &amp; entrega</span><span class="text-neutral-500 text-sm ml-2">- nêÂ£o confie, prove</span></div>
+<span class="text-lg">📡</span><div><span class="font-medium">Monitoramento &amp; entrega</span><span class="text-neutral-500 text-sm ml-2">- não confie, prove</span></div>
 </button>
 <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-amber-400 font-semibold">O que êÂ©:</span><p class="text-neutral-300 text-sm">"NêÂ£o confie, prove": tenha monitoramento/uptime que mostre, com dados, que o sistema continua funcionando depois de entregue.</p></div>
-<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entrega profissional nêÂ£o termina no deploy ê¢â¬â ela se prova no ar.</p></div>
-<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Monitoramento êÂ· uptime êÂ· evidêÂªncia.</p></div>
+<div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Não confie, prove": tenha monitoramento/uptime que mostre, com dados, que o sistema continua funcionando depois de entregue.</p></div>
+<div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entrega profissional não termina no deploy — ela se prova no ar.</p></div>
+<div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Monitoramento · uptime · evidência.</p></div>
 </div></div>
 </div>
 </div>
@@ -505,28 +475,28 @@
 <a class="px-4 py-2 text-sm bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition-colors" href="modulo-4-2.html">Ver Completo</a>
 </div>
 </div>
-<!-- NAV PRêâXIMA TRILHA -->
+<!-- NAV PRÓXIMA TRILHA -->
 <div class="flex flex-col sm:flex-row gap-4 mt-12">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../trilha3/index.html">ê¢â Â Trilha 3: Escalar a ProduêÂ§êÂ£o</a>
-<a class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors" href="../trilha5/index.html">Trilha 5: Maestria &amp; Biblioteca ê¢â â</a>
+<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../trilha3/index.html">← Trilha 3: Escalar a Produção</a>
+<a class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors" href="../trilha5/index.html">Trilha 5: Maestria &amp; Biblioteca →</a>
 </div>
 </main>
 <!-- MODAIS -->
 <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-4-1" onclick="if(event.target === this) closeModal()">
 <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-amber-400 font-bold">4.1</span><span class="font-semibold">Fluxo de trabalho profissional</span></div><button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">êâ</button></div>
+<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-amber-400 font-bold">4.1</span><span class="font-semibold">Fluxo de trabalho profissional</span></div><button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button></div>
 <iframe class="flex-1 w-full rounded-b-xl" src="modulo-4-1.html"></iframe>
 </div>
 </div>
 <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-4-2" onclick="if(event.target === this) closeModal()">
 <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-amber-400 font-bold">4.2</span><span class="font-semibold">Entregar e aplicar profissionalmente</span></div><button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">êâ</button></div>
+<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"><div class="flex items-center space-x-3"><span class="text-amber-400 font-bold">4.2</span><span class="font-semibold">Entregar e aplicar profissionalmente</span></div><button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button></div>
 <iframe class="flex-1 w-full rounded-b-xl" src="modulo-4-2.html"></iframe>
 </div>
 </div>
 <footer class="border-t border-dark-600 py-8 mt-16">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>AntiGravity ê¢â¬â do Zero ao App Publicado com IA êÂ· <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> êÂ· 2026</p>
+<p>AntiGravity — do Zero ao App Publicado com IA · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-antigravity" target="_blank">ARCKHÉ AI.CLUB</a> · 2026</p>
 </div>
 </footer>
 <script>
@@ -549,11 +519,11 @@
       paint();
       themeToggle && themeToggle.addEventListener('click', () => {
         const nowDark = !html.classList.contains('dark');
-        if (window.ARCKHÉ && ARCKHÉ.setPref) { ARCKHÉ.setPref('theme', nowDark ? 'ARCKHÉ-dark' : 'claro'); }
+        if (window.ARCKHÉ AI && ARCKHÉ AI.setPref) { ARCKHÉ AI.setPref('theme', nowDark ? 'inema-dark' : 'claro'); }
         else { html.classList.toggle('dark'); localStorage.setItem('theme', nowDark ? 'dark' : 'light'); }
         paint();
       });
-      document.addEventListener('ARCKHÉ:progress', paint);
+      document.addEventListener('inema:progress', paint);
     })();
     function openModal(modalId) { const m = document.getElementById(modalId); if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
     function closeModal() { document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); document.body.style.overflow = 'auto'; }
@@ -561,15 +531,15 @@
   </script>
 <script src="../assets/learn.js"></script>
 <script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }
-    // Liga controles da nav (fora do <main>, onde o learn.js delega cliques) êÂ  API do learn.js
+    if (window.ARCKHÉ AI && typeof window.ARCKHÉ AI.init === 'function') { window.ARCKHÉ AI.init(); }
+    // Liga controles da nav (fora do <main>, onde o learn.js delega cliques) à API do learn.js
     (function () {
       function wire() {
-        if (!window.ARCKHÉ) return;
-        document.querySelectorAll('[data-ARCKHÉ-journey-open]').forEach(function (b) { if (b.__w) return; b.__w = 1; b.addEventListener('click', function () { ARCKHÉ.openJourney && ARCKHÉ.openJourney(); }); });
-        document.querySelectorAll('[data-ARCKHÉ-appearance-toggle]').forEach(function (b) { if (b.__w) return; b.__w = 1; b.addEventListener('click', function (e) { e.stopPropagation(); var sel = b.getAttribute('data-ARCKHÉ-appearance-toggle'); var p = sel ? document.querySelector(sel) : document.querySelector('[data-ARCKHÉ-appearance]'); if (!p) return; var open = p.getAttribute('data-open') === 'true'; p.setAttribute('data-open', open ? 'false' : 'true'); b.setAttribute('aria-expanded', open ? 'false' : 'true'); }); });
-        [['data-ARCKHÉ-set-theme','theme'],['data-ARCKHÉ-set-font','font'],['data-ARCKHÉ-set-fontscale','fontScale'],['data-ARCKHÉ-set-leading','leading'],['data-ARCKHÉ-set-accent','accent'],['data-ARCKHÉ-set-linewidth','lineWidth']].forEach(function (m) { document.querySelectorAll('[' + m[0] + ']').forEach(function (b) { if (b.__w) return; b.__w = 1; b.addEventListener('click', function () { ARCKHÉ.setPref && ARCKHÉ.setPref(m[1], b.getAttribute(m[0])); }); }); });
-        document.addEventListener('click', function (e) { var p = document.querySelector('[data-ARCKHÉ-appearance][data-open="true"]'); if (!p) return; var t = document.querySelector('[data-ARCKHÉ-appearance-toggle]'); if (!p.contains(e.target) && (!t || !t.contains(e.target))) { p.setAttribute('data-open', 'false'); t && t.setAttribute('aria-expanded', 'false'); } });
+        if (!window.ARCKHÉ AI) return;
+        document.querySelectorAll('[data-inema-journey-open]').forEach(function (b) { if (b.__w) return; b.__w = 1; b.addEventListener('click', function () { ARCKHÉ AI.openJourney && ARCKHÉ AI.openJourney(); }); });
+        document.querySelectorAll('[data-inema-appearance-toggle]').forEach(function (b) { if (b.__w) return; b.__w = 1; b.addEventListener('click', function (e) { e.stopPropagation(); var sel = b.getAttribute('data-inema-appearance-toggle'); var p = sel ? document.querySelector(sel) : document.querySelector('[data-inema-appearance]'); if (!p) return; var open = p.getAttribute('data-open') === 'true'; p.setAttribute('data-open', open ? 'false' : 'true'); b.setAttribute('aria-expanded', open ? 'false' : 'true'); }); });
+        [['data-inema-set-theme','theme'],['data-inema-set-font','font'],['data-inema-set-fontscale','fontScale'],['data-inema-set-leading','leading'],['data-inema-set-accent','accent'],['data-inema-set-linewidth','lineWidth']].forEach(function (m) { document.querySelectorAll('[' + m[0] + ']').forEach(function (b) { if (b.__w) return; b.__w = 1; b.addEventListener('click', function () { ARCKHÉ AI.setPref && ARCKHÉ AI.setPref(m[1], b.getAttribute(m[0])); }); }); });
+        document.addEventListener('click', function (e) { var p = document.querySelector('[data-inema-appearance][data-open="true"]'); if (!p) return; var t = document.querySelector('[data-inema-appearance-toggle]'); if (!p.contains(e.target) && (!t || !t.contains(e.target))) { p.setAttribute('data-open', 'false'); t && t.setAttribute('aria-expanded', 'false'); } });
       }
       if (document.readyState !== 'loading') setTimeout(wire, 0); else document.addEventListener('DOMContentLoaded', wire);
     })();
