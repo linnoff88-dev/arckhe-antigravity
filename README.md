@@ -2,7 +2,7 @@
 
 # AntiGravity — do Zero ao App Publicado com IA
 
-Curso aberto do **[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-antigravity)** sobre como construir, publicar e
+Curso aberto do **[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-antigravity/)** sobre como construir, publicar e
 escalar **aplicações reais com IA** usando o **AntiGravity** (o editor de código com
 agentes da Google). Sem virar programador: você descreve, os agentes constroem.
 
@@ -31,4 +31,4 @@ de leitura, as anotações e as preferências de tema ficam salvos no seu navega
 
 ---
 
-Feito com ❤️ por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-antigravity).
+Feito com ❤️ por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-antigravity/).
